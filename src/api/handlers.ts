@@ -13,7 +13,7 @@ const AUTOMATIONS = [
 
 function simulateStep(node: WorkflowGraph['nodes'][number], index: number): SimulationStep {
   const duration = 200 + Math.floor(Math.random() * 800)
-  const data = node.data as Record<string, unknown>
+  const data = node.data as unknown as Record<string, unknown>
 
   const messages: Record<string, string> = {
     start: `Workflow initiated: "${String(data.title ?? 'Start')}"`,

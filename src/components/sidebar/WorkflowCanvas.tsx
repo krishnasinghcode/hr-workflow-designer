@@ -7,10 +7,13 @@ import {
   addEdge,
   type Connection,
   type Edge,
+  type NodeChange,
+  type EdgeChange,
+  type NodePositionChange,
   BackgroundVariant,
 } from '@xyflow/react'
+// @ts-ignore
 import '@xyflow/react/dist/style.css'
-
 import { useWorkflowStore } from '@/store/workflowStore'
 import { nodeTypes } from '@/components/nodes'
 import { generateId } from '@/utils/cn'
@@ -18,10 +21,10 @@ import { validateWorkflow } from '@/utils/graphValidation'
 import type { NodeKind, WorkflowNode, WorkflowEdge } from '@/types/workflow'
 
 const DEFAULT_NODE_DATA: Record<NodeKind, object> = {
-  start:     { kind: 'start',     title: 'Workflow Start',  metadata: [] },
-  task:      { kind: 'task',      title: 'New Task',        description: '', assignee: '', dueDate: '', customFields: [] },
-  approval:  { kind: 'approval',  title: 'Approval',        approverRole: 'Manager', autoApproveThreshold: 0 },
-  automated: { kind: 'automated', title: 'Automated Step',  actionId: '', actionParams: {} },
+  start:     { kind: 'start',     title: 'Workflow Start',     metadata: [] },
+  task:      { kind: 'task',      title: 'New Task',           description: '', assignee: '', dueDate: '', customFields: [] },
+  approval:  { kind: 'approval',  title: 'Approval',           approverRole: 'Manager', autoApproveThreshold: 0 },
+  automated: { kind: 'automated', title: 'Automated Step',     actionId: '', actionParams: {} },
   end:       { kind: 'end',       endMessage: 'Workflow complete', summaryFlag: false },
 }
 
@@ -39,10 +42,11 @@ export function WorkflowCanvas() {
     setValidationErrors(validateWorkflow(nodes, updated))
   }, [edges, nodes, setEdges, setValidationErrors])
 
-  const onNodesChange = useCallback((changes: import('@xyflow/react').NodeChange[]) => {
+  const onNodesChange = useCallback((changes: NodeChange[]) => {
     const updated = nodes.map((node) => {
-      const change = changes.find((c) => c.type === 'position' && 'id' in c && c.id === node.id) as
-        (import('@xyflow/react').NodePositionChange & { position?: { x: number; y: number } }) | undefined
+      const change = changes.find(
+        (c): c is NodePositionChange => c.type === 'position' && 'id' in c && c.id === node.id,
+      )
       return change?.position ? { ...node, position: change.position } : node
     })
     const removed = changes.filter((c) => c.type === 'remove').map((c) => ('id' in c ? c.id : ''))
@@ -53,7 +57,7 @@ export function WorkflowCanvas() {
     }
   }, [nodes, edges, setNodes, setValidationErrors])
 
-  const onEdgesChange = useCallback((changes: import('@xyflow/react').EdgeChange[]) => {
+  const onEdgesChange = useCallback((changes: EdgeChange[]) => {
     const removed = changes.filter((c) => c.type === 'remove').map((c) => ('id' in c ? c.id : ''))
     if (removed.length) {
       const updated = edges.filter((e) => !removed.includes(e.id))
@@ -62,7 +66,7 @@ export function WorkflowCanvas() {
     }
   }, [edges, nodes, setEdges, setValidationErrors])
 
-  const onNodeClick  = useCallback((_: React.MouseEvent, node: import('@xyflow/react').Node) => { selectNode(node.id) }, [selectNode])
+  const onNodeClick  = useCallback((_: React.MouseEvent, node: { id: string }) => { selectNode(node.id) }, [selectNode])
   const onPaneClick  = useCallback(() => { selectNode(null) }, [selectNode])
   const onDragOver   = useCallback((e: DragEvent) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move' }, [])
 
@@ -81,7 +85,7 @@ export function WorkflowCanvas() {
   return (
     <div className="flex-1 h-full" onDragOver={onDragOver} onDrop={onDrop}>
       <ReactFlow
-        nodes={nodes.map((n) => ({ ...n, selected: selectedNodeId === n.id }))}
+        nodes={nodes.map((n) => ({ ...n, selected: selectedNodeId === n.id })) as never}
         edges={edges.map((e) => ({ ...e, type: 'smoothstep' }))}
         nodeTypes={nodeTypes}
         onNodesChange={onNodesChange}
@@ -94,13 +98,8 @@ export function WorkflowCanvas() {
         deleteKeyCode={null}
         proOptions={{ hideAttribution: true }}
       >
-        {/* Background — color pulled from CSS var at runtime */}
         <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
-
-        {/* Controls — no hardcoded class overrides, CSS handles theming */}
         <Controls showInteractive={false} />
-
-        {/* MiniMap — no hardcoded class overrides */}
         <MiniMap
           nodeColor={(node) => NODE_COLORS[node.type ?? ''] ?? 'var(--tx-faint)'}
           maskColor="var(--canvas-bg)"

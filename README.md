@@ -2,7 +2,7 @@
 
 A visual drag-and-drop workflow builder for HR processes — onboarding, leave approval, document verification. Built as part of the Tredence Studio AI Agentic Platform engineering assessment.
 
-**Live demo:** [your-site.netlify.app](https://your-site.netlify.app)
+**Live demo:** [workflow-studio.netlify.app](https://workflow-studio.netlify.app)
 
 ---
 
