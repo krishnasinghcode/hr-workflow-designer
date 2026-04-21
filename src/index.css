@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ─────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme='light'] {
+  --bg-app:        #f0f0ed;
+  --bg-panel:      #ffffff;
+  --bg-panel-alt:  #f7f7f5;
+  --bg-hover:      #ebebea;
+  --bg-active:     #e2e2e0;
+
+  --border:        #e0e0dc;
+  --border-strong: #c8c8c4;
+
+  --tx-primary:    #1a1a18;
+  --tx-secondary:  #4a4a46;
+  --tx-muted:      #8a8a86;
+  --tx-faint:      #b8b8b4;
+
+  --accent:        #d97757;
+  --accent-hover:  #c96747;
+  --accent-muted:  #f5e6e0;
+  --accent-text:   #8a3820;
+
+  --canvas-bg:     #eceae4;
+  --canvas-dot:    #cccac4;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+
+  --node-ring: rgba(217,119,87,0.25);
+}
+
+[data-theme='dark'] {
+  --bg-app:        #1c1c1a;
+  --bg-panel:      #242422;
+  --bg-panel-alt:  #2a2a28;
+  --bg-hover:      #303030;
+  --bg-active:     #383836;
+
+  --border:        #333331;
+  --border-strong: #444442;
+
+  --tx-primary:    #f0f0ec;
+  --tx-secondary:  #b0b0ac;
+  --tx-muted:      #707070;
+  --tx-faint:      #484848;
+
+  --accent:        #e8875f;
+  --accent-hover:  #f09070;
+  --accent-muted:  #3a2820;
+  --accent-text:   #f0a880;
+
+  --canvas-bg:     #181816;
+  --canvas-dot:    #2a2a28;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+
+  --node-ring: rgba(232,135,95,0.3);
+}
+
+[data-theme='midnight'] {
+  --bg-app:        #0d0d10;
+  --bg-panel:      #13131a;
+  --bg-panel-alt:  #18181f;
+  --bg-hover:      #1e1e28;
+  --bg-active:     #242430;
+
+  --border:        #22222e;
+  --border-strong: #30303e;
+
+  --tx-primary:    #e8e8f0;
+  --tx-secondary:  #9090a8;
+  --tx-muted:      #585870;
+  --tx-faint:      #383850;
+
+  --accent:        #7c6af0;
+  --accent-hover:  #9080ff;
+  --accent-muted:  #1e1a38;
+  --accent-text:   #a898ff;
+
+  --canvas-bg:     #0a0a0e;
+  --canvas-dot:    #16161e;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.6);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.7);
+
+  --node-ring: rgba(124,106,240,0.3);
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root { height: 100%; width: 100%; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02','cv03','cv04','cv11';
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-app);
+    color: var(--tx-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* ─── React Flow ───────────────────────────────────────────────────────────── */
+
+.react-flow { background-color: var(--canvas-bg) !important; transition: background-color 0.2s ease; }
+.react-flow__background pattern circle, .react-flow__background pattern rect { fill: var(--canvas-dot) !important; }
+.react-flow__edge-path { stroke: var(--border-strong); stroke-width: 1.5; transition: stroke 0.15s ease; }
+.react-flow__edge.animated .react-flow__edge-path { stroke: var(--accent); stroke-dasharray: 5 3; animation: dashdraw 0.6s linear infinite; }
+.react-flow__edge:hover .react-flow__edge-path { stroke: var(--accent); stroke-width: 2; }
+.react-flow__connection-path { stroke: var(--accent); stroke-width: 2; }
+.react-flow__controls { background: var(--bg-panel) !important; border: 1px solid var(--border) !important; border-radius: 8px !important; overflow: hidden; box-shadow: var(--shadow-md) !important; }
+.react-flow__controls-button { background: var(--bg-panel) !important; border-bottom: 1px solid var(--border) !important; color: var(--tx-secondary) !important; width: 28px !important; height: 28px !important; transition: background 0.15s ease !important; }
+.react-flow__controls-button:hover { background: var(--bg-hover) !important; color: var(--tx-primary) !important; }
+.react-flow__controls-button svg { fill: currentColor !important; }
+.react-flow__minimap { background: var(--bg-panel) !important; border: 1px solid var(--border) !important; border-radius: 8px !important; overflow: hidden; }
+.react-flow__minimap-mask { fill: var(--bg-app) !important; opacity: 0.7 !important; }
+.react-flow__handle { width: 10px !important; height: 10px !important; background: var(--bg-panel) !important; border: 2px solid var(--border-strong) !important; transition: border-color 0.12s ease, transform 0.12s ease !important; }
+.react-flow__handle:hover { border-color: var(--accent) !important; transform: scale(1.3) !important; }
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tx-faint); }
+
+/* ─── Animations ───────────────────────────────────────────────────────────── */
+@keyframes dashdraw { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes slideInRight { from { transform: translateX(12px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-slide-in-right { animation: slideInRight 0.18s ease-out; }
+.animate-fade-in { animation: fadeIn 0.15s ease-out; }
